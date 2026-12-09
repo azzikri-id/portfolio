@@ -1,6 +1,8 @@
 # Portofolio 3D — Azzikri Assidqi Samani
 
-Portofolio interaktif dengan Three.js (WebGL), GSAP, dan Lenis. Situs statis tanpa build step.
+**Live:** https://azzikri.web.app
+
+Portofolio interaktif dengan Three.js (WebGL), GSAP, dan Lenis. Situs statis tanpa build step, dengan Firebase (Firestore + Auth + Hosting) untuk konten, pesan kontak, dan penghitung kunjungan.
 
 ## Menjalankan di komputer
 
@@ -17,23 +19,32 @@ Lalu buka http://localhost:5173. Di VS Code bisa juga pakai ekstensi **Live Serv
 ## Struktur
 
 ```
-index.html          halaman utama
-project.html        halaman case study (project.html?p=<slug>)
-404.html            halaman tidak ditemukan
-favicon.svg
-css/style.css       semua styling (warna aksen: variabel --accent)
-js/content.js       ← SEMUA ISI ADA DI SINI
-js/render.js        merender isi content.js ke halaman
-js/main.js          animasi halaman utama
-js/scene.js         scene 3D (foto, blob, partikel)
-js/project.js       halaman case study
-js/ui.js            kursor, smooth scroll, efek magnetic
-assets/             foto, og-image, CV, screenshot proyek
+index.html            halaman utama
+project.html          halaman case study (project.html?p=<slug>)
+admin.html            panel admin (login Google)
+404.html              halaman tidak ditemukan
+css/style.css         styling situs (warna aksen: variabel --accent)
+css/admin.css         styling panel admin
+js/content.js         data awal & cadangan
+js/data.js            memuat konten dari Firestore (fallback ke content.js)
+js/firebase.js        loader Firebase SDK
+js/firebase-config.js config web Firebase (publik)
+js/render.js          merender konten ke halaman
+js/main.js            animasi halaman utama
+js/scene.js           scene 3D (foto, blob, partikel)
+js/project.js         halaman case study
+js/admin.js           logika panel admin
+js/ui.js              kursor, smooth scroll, efek magnetic
+firestore.rules       aturan keamanan database
+firebase.json         konfigurasi hosting & Firestore
+assets/               foto, og-image, CV, screenshot proyek
 ```
 
 ## Mengisi konten
 
-Semua isi ada di **`js/content.js`**. Cari tulisan `TODO`.
+**Cara utama: panel admin** di https://azzikri.web.app/admin.html (login Google). Semua proyek, sertifikat, pendidikan, testimoni, profil, dan skill dikelola di sana, tersimpan di Firestore, dan langsung tampil tanpa deploy ulang.
+
+**`js/content.js`** adalah data awal sekaligus cadangan: dipakai kalau Firestore kosong atau tidak bisa diakses, dan bisa disalin ke database lewat tombol *Impor data awal* di admin.
 
 | Bagian | Yang diisi |
 |---|---|
@@ -51,22 +62,34 @@ Teks yang tidak ada di `content.js` (hero, Tentang, AI Workflow, Pengalaman) lan
 - **CV** → `assets/cv.pdf`. Tombol "Download CV" otomatis tersembunyi sampai file ini ada.
 - **Screenshot proyek** → mis. `assets/projects/nama.webp`, lalu isi field `image` di `PROJECTS`. Ukuran ideal 1600×1200, format WebP.
 
-### Form kontak (Formspree, gratis)
+## Firebase
 
-1. Daftar di https://formspree.io, buat form baru.
-2. Salin ID form (bagian akhir URL `https://formspree.io/f/XXXXXXX`).
-3. Isi `PROFILE.formspreeId` di `content.js`.
+| Layanan | Dipakai untuk |
+|---|---|
+| Firestore (`asia-southeast2`, Jakarta) | konten situs, pesan kontak, penghitung kunjungan |
+| Authentication (Google) | login ke `admin.html` |
+| Hosting | https://azzikri.web.app |
 
-Selama ID masih kosong, tombol kirim membuka aplikasi email pengunjung (mailto).
+Semua di paket **Spark (gratis)**. Config di `js/firebase-config.js` memang publik; keamanan data diatur di `firestore.rules`:
+konten hanya bisa ditulis admin, pesan hanya bisa dibaca admin, dan penghitung kunjungan hanya bisa bertambah +1.
+
+### Mendaftarkan admin (sekali saja)
+
+1. Buka `admin.html`, login dengan Google. Halaman akan menampilkan UID kamu.
+2. Firebase Console → Firestore → buat koleksi `admins` → Document ID = UID tersebut → field `role` = `owner`.
+3. Muat ulang `admin.html`.
+
+### Gambar proyek & CV
+
+Firebase Storage tidak termasuk paket gratis, jadi file disimpan di repo:
+taruh di `assets/projects/` atau `assets/cv.pdf`, lalu deploy ulang. Di admin, isi path-nya (mis. `assets/projects/nama.webp`).
 
 ## Deploy
 
-**Vercel (disarankan):** push folder ini ke GitHub, lalu di vercel.com pilih *Add New → Project*, import repo-nya, dan klik Deploy (tanpa pengaturan tambahan). `404.html` otomatis dipakai.
+```bash
+npx firebase-tools login                 # sekali saja
+npx firebase-tools deploy                # website + aturan Firestore
+npx firebase-tools deploy --only hosting # website saja
+```
 
-**GitHub Pages:** repo → *Settings → Pages → Deploy from branch → main / root*.
-
-### Setelah deploy
-
-1. Ganti semua `https://DOMAIN-KAMU` di `index.html` (canonical, Open Graph, JSON-LD) dengan URL asli.
-2. Isi `"sameAs"` di JSON-LD dengan link GitHub/LinkedIn.
-3. Cek preview link di https://www.opengraph.xyz atau kirim link ke diri sendiri di WhatsApp.
+Konten yang diubah lewat admin **tidak perlu deploy ulang**. Deploy hanya diperlukan saat kode, gambar, atau CV berubah.

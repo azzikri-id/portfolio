@@ -51,7 +51,7 @@ export const PROJECTS = [
     colors: ["#d4ff3f", "#1b1b1f"],
     image: "",
     demo: "",   // TODO: link setelah deploy
-    repo: "",   // TODO: link repo GitHub
+    repo: "https://github.com/azzikri-id/portfolio",
     caseStudy: {
       problem:
         "Portofolio developer kebanyakan terlihat sama: template statis yang mudah dilupakan. Saya ingin portofolio yang langsung menunjukkan kemampuan — bukan hanya menceritakannya.",

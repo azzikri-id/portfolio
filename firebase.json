@@ -11,7 +11,10 @@
       "firestore.indexes.json",
       "README.md",
       "fotosaya.webp",
+      ".git/**",
+      ".firebase/**",
       "**/.*",
+      "**/.*/**",
       "**/node_modules/**",
       "**/*.log"
     ],
