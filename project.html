@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study — Azzikri Assidqi Samani</title>
+  <meta name="description" content="Case study proyek oleh Azzikri Assidqi Samani." />
+  <meta name="theme-color" content="#0a0a0b" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-case">
+
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="case__glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="index.html" class="nav__logo" data-magnetic>AAS<span class="accent">.</span></a>
+    <nav class="nav__links">
+      <a href="index.html#work" data-hover>← Semua karya</a>
+    </nav>
+    <div class="nav__meta mono">
+      <a class="nav__cv" data-cv download data-hover>CV ↓</a>
+      <span class="clock" data-tz="Asia/Jakarta">--:--</span>
+    </div>
+  </header>
+
+  <main class="case" id="case">
+    <!-- Diisi oleh js/project.js dari data di js/content.js -->
+  </main>
+
+  <footer class="footer footer--case mono">
+    <div class="footer__socials" data-socials></div>
+    <span>© 2026 Azzikri Assidqi Samani</span>
+    <a href="index.html#contact" class="totop" data-hover>Hubungi saya →</a>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="js/project.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// Aturan keamanan Firestore untuk portofolio.
+// - Konten (proyek, sertifikat, dll.): siapa pun boleh BACA, hanya admin yang boleh MENULIS.
+// - Pesan kontak: siapa pun boleh MENGIRIM (dengan validasi ketat), hanya admin yang boleh membaca.
+// - Penghitung kunjungan: pengunjung hanya boleh menambah tepat +1.
+// Admin = akun yang UID-nya ada di koleksi "admins" (dibuat manual sekali lewat Firebase Console).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function str(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+
+    // Daftar admin: hanya bisa diubah dari Console, user hanya bisa cek dirinya sendiri
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Konten publik
+    match /projects/{id}     { allow read: if true; allow write: if isAdmin(); }
+    match /certificates/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /education/{id}    { allow read: if true; allow write: if isAdmin(); }
+    match /testimonials/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /settings/{id}     { allow read: if true; allow write: if isAdmin(); }
+
+    // Pesan dari form kontak
+    match /messages/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'message', 'read', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'email', 'message', 'read', 'createdAt'])
+        && str(request.resource.data.name, 1, 100)
+        && str(request.resource.data.email, 3, 200)
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && str(request.resource.data.message, 1, 5000)
+        && request.resource.data.read == false
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Penghitung kunjungan
+    match /stats/{id} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views'])
+        && request.resource.data.views == resource.data.views + 1
+      );
+    }
+  }
+}

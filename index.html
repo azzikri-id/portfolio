@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azzikri Assidqi Samani — Creative Developer</title>
+  <meta name="description" content="Portofolio Azzikri Assidqi Samani — creative developer yang membangun pengalaman web interaktif dengan 3D, motion, dan alur kerja AI-augmented." />
+  <meta name="theme-color" content="#0a0a0b" />
+  <meta name="author" content="Azzikri Assidqi Samani" />
+
+  <!-- TODO setelah deploy: ganti https://DOMAIN-KAMU di 4 tempat di bawah dengan URL asli -->
+  <link rel="canonical" href="https://DOMAIN-KAMU/" />
+
+  <!-- Open Graph: kartu preview saat link dibagikan (WhatsApp, LinkedIn, Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Azzikri Assidqi Samani" />
+  <meta property="og:title" content="Azzikri Assidqi Samani — Creative Developer" />
+  <meta property="og:description" content="Pengalaman web interaktif dengan 3D, motion, dan alur kerja AI-augmented." />
+  <meta property="og:url" content="https://DOMAIN-KAMU/" />
+  <meta property="og:image" content="https://DOMAIN-KAMU/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://DOMAIN-KAMU/assets/og-image.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <!-- Data terstruktur untuk Google -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Azzikri Assidqi Samani",
+      "jobTitle": "Creative Developer",
+      "url": "https://DOMAIN-KAMU/",
+      "image": "https://DOMAIN-KAMU/assets/foto-cutout.webp",
+      "knowsAbout": ["Web Development", "Three.js", "WebGL", "UI/UX Design", "AI-Augmented Development"],
+      "sameAs": []
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js sebagai ES module -->
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__count"><span id="loadCount">0</span>%</div>
+    <div class="preloader__bar"><span id="loadBar"></span></div>
+    <p class="preloader__hint mono">menyiapkan dunia 3D…</p>
+  </div>
+
+  <!-- ============ CURSOR ============ -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+  </div>
+
+  <!-- ============ WEBGL CANVAS (fixed, di belakang konten) ============ -->
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#top" class="nav__logo" data-magnetic>AAS<span class="accent">.</span></a>
+    <nav class="nav__links">
+      <a href="#about" data-hover>Tentang</a>
+      <a href="#skills" data-hover>Skill</a>
+      <a href="#ai" data-hover>AI Workflow</a>
+      <a href="#work" data-hover>Karya</a>
+      <a href="#contact" data-hover>Kontak</a>
+    </nav>
+    <div class="nav__meta mono">
+      <a class="nav__cv" data-cv download data-hover>CV ↓</a>
+      <span class="status"><i></i>Open for work</span>
+      <span class="clock" data-tz="Asia/Jakarta">--:--</span>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <h1 class="hero__name" aria-label="Azzikri Assidqi Samani">
+        <span class="line line--1" data-split>AZZIKRI</span>
+        <span class="line line--2" data-split>ASSIDQI</span>
+        <span class="line line--3" data-split>SAMANI</span>
+      </h1>
+
+      <img class="hero__fallback" src="assets/foto-cutout.webp" alt="Foto Azzikri Assidqi Samani" />
+
+      <div class="hero__intro reveal-up">
+        <p class="mono eyebrow">( Creative Developer — 2026 )</p>
+        <p class="hero__lead">
+          Saya membangun pengalaman web yang <em>terasa hidup</em> — perpaduan kode,
+          motion, 3D, dan alur kerja berbasis AI.
+        </p>
+        <div class="btn-row">
+          <a href="#work" class="btn" data-magnetic data-hover="Lihat">
+            <span>Lihat karya</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </a>
+          <a class="btn btn--ghost" data-cv download data-magnetic data-hover="PDF">
+            <span>Download CV</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 4v12M6 11l6 6 6-6M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__side mono reveal-up">
+        <span>Gerakkan mouse ↗</span>
+        <span>Scroll ↓</span>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Creative Development ✦ AI-Augmented Engineering ✦ WebGL ✦ UI/UX Design ✦ Motion ✦ Three.js ✦ Spec-Driven Development ✦&nbsp;</span>
+          <span>Creative Development ✦ AI-Augmented Engineering ✦ WebGL ✦ UI/UX Design ✦ Motion ✦ Three.js ✦ Spec-Driven Development ✦&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <p class="mono eyebrow">01 — Tentang</p>
+      <p class="about__statement" data-words>
+        Saya mahasiswa & developer yang percaya bahwa website bukan sekadar halaman —
+        tapi sebuah pengalaman. Saya menggabungkan desain yang rapi, animasi yang halus,
+        dan sentuhan 3D. AI membantu saya bergerak lebih cepat; arah, rasa, dan kualitas
+        tetap saya yang pegang.
+      </p>
+
+      <div class="about__stats">
+        <div class="stat"><span class="stat__num" data-count="12">0</span><span class="stat__label mono">Proyek selesai</span></div>
+        <div class="stat"><span class="stat__num" data-count="3">0</span><span class="stat__label mono">Tahun ngoding</span></div>
+        <div class="stat"><span class="stat__num" data-count="8">0</span><span class="stat__label mono">Tools dikuasai</span></div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS (3D tag sphere) ============ -->
+    <section class="skills" id="skills">
+      <div class="skills__text">
+        <p class="mono eyebrow">02 — Skill</p>
+        <h2 class="title">Toolkit yang<br /><span class="outline">saya pakai</span></h2>
+        <p class="muted">Drag bola di samping untuk memutarnya. Setiap kata adalah teknologi yang saya gunakan sehari-hari.</p>
+      </div>
+      <div class="sphere" id="sphere" data-hover="Drag" aria-label="Daftar skill">
+        <!-- diisi oleh JS dari data-skills -->
+      </div>
+      <ul class="sr-only" id="skillList"></ul>
+    </section>
+
+    <!-- ============ AI WORKFLOW ============ -->
+    <section class="ai" id="ai">
+      <div class="ai__head">
+        <p class="mono eyebrow">03 — AI Workflow</p>
+        <h2 class="title">AI sebagai <span class="outline">co-pilot,</span><br />bukan autopilot.</h2>
+        <p class="ai__lead">
+          Saya membangun proyek dengan alur kerja <em>AI-augmented</em>. AI mempercepat eksplorasi
+          dan eksekusi, tetapi setiap keputusan — arsitektur, desain, hingga baris kode yang
+          dirilis — tetap melewati penilaian dan tanggung jawab saya.
+        </p>
+      </div>
+
+      <ol class="ai__steps">
+        <li class="ai__step" data-tilt>
+          <span class="ai__num mono">01</span>
+          <h3>Rumuskan</h3>
+          <p class="muted">Memecah masalah menjadi spesifikasi yang jelas — tujuan, batasan, dan kriteria "selesai" — sebelum satu prompt pun ditulis.</p>
+        </li>
+        <li class="ai__step" data-tilt>
+          <span class="ai__num mono">02</span>
+          <h3>Arahkan</h3>
+          <p class="muted">Menyusun konteks dan instruksi yang presisi, sehingga AI menghasilkan solusi yang selaras dengan arsitektur dan gaya kode proyek.</p>
+        </li>
+        <li class="ai__step" data-tilt>
+          <span class="ai__num mono">03</span>
+          <h3>Kurasi</h3>
+          <p class="muted">Membaca, memahami, dan menyunting setiap keluaran AI. Kode yang tidak bisa saya jelaskan tidak akan saya rilis.</p>
+        </li>
+        <li class="ai__step" data-tilt>
+          <span class="ai__num mono">04</span>
+          <h3>Validasi</h3>
+          <p class="muted">Menguji di berbagai perangkat dan ukuran layar, menelusuri bug sampai ke akarnya, lalu memoles detail hingga layak rilis.</p>
+        </li>
+      </ol>
+
+      <div class="ai__bottom">
+        <div class="ai__principles">
+          <p class="mono eyebrow">Prinsip saya</p>
+          <ul>
+            <li>Kecepatan dari AI, standar kualitas dari saya.</li>
+            <li>Setiap baris kode harus bisa saya pertanggungjawabkan.</li>
+            <li>Selera desain dan empati pada pengguna tetap keputusan manusia.</li>
+          </ul>
+        </div>
+        <div class="ai__tools">
+          <p class="mono eyebrow">Tools & metode AI</p>
+          <div class="tags tags--lg mono">
+            <span>Claude Code</span><span>Antigravity</span><span>Prompt Engineering</span>
+            <span>Context Engineering</span><span>Agentic Workflow</span><span>MCP Integration</span>
+            <span>Spec-Driven Development</span><span>AI Code Review</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK (horizontal scroll) ============ -->
+    <section class="work" id="work">
+      <div class="work__head">
+        <p class="mono eyebrow">04 — Karya Pilihan</p>
+        <h2 class="title">Proyek <span class="outline">terbaru</span></h2>
+      </div>
+
+      <div class="work__pin">
+        <div class="work__track">
+          <!-- Kartu proyek dirender dari js/content.js (PROJECTS) -->
+          <a href="#contact" class="card card--cta" data-hover="Yuk">
+            <span class="mono eyebrow">Punya ide?</span>
+            <span class="card--cta__big">Ayo bikin<br />bareng →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="exp" id="exp">
+      <p class="mono eyebrow">05 — Pengalaman</p>
+      <ul class="exp__list">
+        <li class="exp__row" data-hover>
+          <span class="mono">2025 — Now</span><span class="exp__role">AI-Augmented Developer — Proyek Personal</span><span class="muted">Spec-driven · Claude Code</span>
+        </li>
+        <li class="exp__row" data-hover>
+          <span class="mono">2026 — Now</span><span class="exp__role">Freelance Creative Developer</span><span class="muted">Remote</span>
+        </li>
+        <li class="exp__row" data-hover>
+          <span class="mono">2025</span><span class="exp__role">Frontend Intern — Nama Perusahaan</span><span class="muted">Hybrid</span>
+        </li>
+        <li class="exp__row" data-hover>
+          <span class="mono">2024</span><span class="exp__role">UI/UX Lead — Organisasi Kampus</span><span class="muted">Kampus</span>
+        </li>
+        <li class="exp__row" data-hover>
+          <span class="mono">2023</span><span class="exp__role">Mulai belajar web development</span><span class="muted">Hello, World</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ EDUCATION & CERTIFICATES ============ -->
+    <section class="edu" id="edu">
+      <p class="mono eyebrow">06 — Pendidikan & Sertifikasi</p>
+      <div class="edu__grid">
+        <div>
+          <h2 class="title title--sm">Pendidikan</h2>
+          <ul class="edu__list" id="eduList"></ul>
+        </div>
+        <div>
+          <h2 class="title title--sm">Sertifikat</h2>
+          <ul class="cert__list" id="certList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="testi" id="testi">
+      <p class="mono eyebrow">07 — Kata Mereka</p>
+      <div class="testi__list" id="testiList"></div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <p class="mono eyebrow">08 — Kontak</p>
+      <h2 class="contact__big">
+        <span data-split>Mari</span>
+        <span data-split class="outline">ngobrol.</span>
+      </h2>
+      <div class="contact__grid">
+        <div class="contact__direct">
+          <p class="muted">Punya proyek, tawaran magang, atau sekadar ingin berdiskusi? Kirim pesan lewat form, atau email langsung:</p>
+          <a class="contact__mail" data-email="text" data-magnetic data-hover="Kirim">email</a>
+        </div>
+
+        <form class="form" id="contactForm" novalidate>
+          <label class="form__field">
+            <span class="mono">Nama</span>
+            <input name="name" type="text" required autocomplete="name" placeholder="Nama kamu" />
+          </label>
+          <label class="form__field">
+            <span class="mono">Email</span>
+            <input name="email" type="email" required autocomplete="email" placeholder="nama@email.com" />
+          </label>
+          <label class="form__field">
+            <span class="mono">Pesan</span>
+            <textarea name="message" rows="4" required placeholder="Ceritakan sedikit tentang proyekmu…"></textarea>
+          </label>
+          <input type="text" name="_gotcha" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="form__foot">
+            <button type="submit" class="btn" data-magnetic data-hover="Kirim">
+              <span>Kirim pesan</span>
+              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+            <p class="form__status mono" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+
+      <footer class="footer mono">
+        <div class="footer__socials" data-socials></div>
+        <span>© 2026 Azzikri Assidqi Samani — Dibuat dengan Three.js</span>
+        <span class="views" data-views hidden></span>
+        <a href="#top" class="totop" data-magnetic data-hover>↑ Ke atas</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- GSAP + Lenis (UMD globals) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
