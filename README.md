@@ -75,9 +75,12 @@ konten hanya bisa ditulis admin, pesan hanya bisa dibaca admin, dan penghitung k
 
 ### Mendaftarkan admin (sekali saja)
 
-1. Buka `admin.html`, login dengan Google. Halaman akan menampilkan UID kamu.
-2. Firebase Console → Firestore → buat koleksi `admins` → Document ID = UID tersebut → field `role` = `owner`.
-3. Muat ulang `admin.html`.
+Akun yang bukan admin akan melihat "Akses ditolak" dan langsung di-logout; UID tidak ditampilkan di halaman.
+
+1. Login sekali di `admin.html` dengan akun Google yang mau dijadikan admin (akan ditolak, tidak apa-apa).
+2. Firebase Console → Authentication → Users → salin **User UID** akun tersebut.
+3. Firestore → koleksi `admins` → Add document → Document ID = UID tadi → field `role` = `owner`.
+4. Login lagi di `admin.html`.
 
 ### Gambar proyek & CV
 

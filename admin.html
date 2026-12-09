@@ -39,19 +39,13 @@
     </button>
   </section>
 
-  <!-- Login berhasil tapi bukan admin -->
+  <!-- Login berhasil tapi bukan admin: langsung di-logout -->
   <section class="adm-center" id="viewDenied" hidden>
-    <h1 class="adm-h1">Akun ini belum jadi admin</h1>
-    <p class="muted">Lakukan sekali saja untuk mendaftarkan akun kamu sebagai admin:</p>
-    <ol class="adm-steps">
-      <li>Buka <a id="consoleLink" target="_blank" rel="noopener">Firebase Console → Firestore</a></li>
-      <li>Klik <b>Start collection</b> (atau <b>+ Add collection</b>), beri nama <code>admins</code></li>
-      <li>Isi <b>Document ID</b> dengan UID di bawah, tambahkan field <code>role</code> = <code>owner</code>, lalu Save</li>
-      <li>Muat ulang halaman ini</li>
-    </ol>
-    <div class="adm-uid">
-      <code id="uidText"></code>
-      <button class="adm-btn adm-btn--ghost" id="copyUid">Salin UID</button>
+    <h1 class="adm-h1">Akses ditolak</h1>
+    <p class="muted">Halaman ini khusus pemilik situs. Kamu sudah otomatis dikeluarkan.</p>
+    <div class="adm-actions">
+      <a class="adm-btn adm-btn--accent" href="/">Kembali ke beranda</a>
+      <button class="adm-btn adm-btn--ghost" id="retryLogin">Masuk dengan akun lain</button>
     </div>
   </section>
 

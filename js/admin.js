@@ -1,6 +1,5 @@
 /* Panel admin: login Google → kelola isi Firestore. */
 import { getFirebase, firebaseEnabled } from "./firebase.js";
-import { firebaseConfig } from "./firebase-config.js";
 import { esc } from "./render.js";
 import * as local from "./content.js";
 
@@ -406,16 +405,20 @@ async function boot() {
   ({ db, fs } = fb);
   const { auth, authMod } = fb;
 
-  $("#loginBtn").onclick = async () => {
+  let denied = false;
+  const login = async () => {
+    const provider = new authMod.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
     try {
-      await authMod.signInWithPopup(auth, new authMod.GoogleAuthProvider());
+      denied = false;
+      await authMod.signInWithPopup(auth, provider);
     } catch (err) {
       toast(err.code === "auth/popup-closed-by-user" ? "Login dibatalkan." : `Gagal login: ${err.message}`, "error");
     }
   };
+  $("#loginBtn").onclick = login;
+  $("#retryLogin").onclick = login;
   $("#logoutBtn").onclick = () => authMod.signOut(auth);
-  $("#copyUid").onclick = () => navigator.clipboard.writeText($("#uidText").textContent).then(() => toast("UID disalin."));
-  $("#consoleLink").href = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/firestore/databases/-default-/data`;
   $("#tabs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-tab]");
     if (!b) return;
@@ -426,12 +429,14 @@ async function boot() {
   authMod.onAuthStateChanged(auth, async (user) => {
     $("#logoutBtn").hidden = !user;
     $("#userInfo").textContent = user ? user.email : "";
-    if (!user) return show("viewLogin");
+    if (!user) return show(denied ? "viewDenied" : "viewLogin");
     let admin = false;
     try { admin = (await fs.getDoc(fs.doc(db, "admins", user.uid))).exists(); } catch { admin = false; }
     if (!admin) {
-      $("#uidText").textContent = user.uid;
-      return show("viewDenied");
+      // Bukan admin: tampilkan penolakan dan putus sesi saat itu juga
+      denied = true;
+      show("viewDenied");
+      return authMod.signOut(auth);
     }
     show("viewApp");
     renderTab();
