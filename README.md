@@ -86,6 +86,16 @@ taruh di `assets/projects/` atau `assets/cv.pdf`, lalu deploy ulang. Di admin, i
 
 ## Deploy
 
+**Otomatis lewat GitHub Actions** ([.github/workflows/firebase-deploy.yml](.github/workflows/firebase-deploy.yml)):
+
+- **Push ke `main`**: website + aturan Firestore langsung live di https://azzikri.web.app (sekitar 1 menit).
+- **Pull request**: dapat link preview sementara (berlaku 7 hari) yang dikomentari otomatis di PR.
+- Bisa juga dijalankan manual dari tab *Actions*, lalu *Deploy ke Firebase*, lalu *Run workflow*.
+
+Kredensial memakai service account `github-deploy` (hanya punya akses ke Hosting dan Rules) yang disimpan sebagai secret `FIREBASE_SERVICE_ACCOUNT_AZZIKRI`. Jangan pernah commit file key JSON.
+
+Deploy manual dari laptop (cadangan):
+
 ```bash
 npx firebase-tools login                 # sekali saja
 npx firebase-tools deploy                # website + aturan Firestore

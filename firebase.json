@@ -16,7 +16,10 @@
       "**/.*",
       "**/.*/**",
       "**/node_modules/**",
-      "**/*.log"
+      "**/*.log",
+      "gha-creds-*.json",
+      "**/*-key.json",
+      "**/service-account*.json"
     ],
     "headers": [
       {
