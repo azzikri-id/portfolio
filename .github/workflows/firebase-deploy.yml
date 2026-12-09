@@ -26,6 +26,7 @@ jobs:
         run: |
           # Key ditulis di luar folder repo supaya tidak ikut ter-upload ke hosting
           KEY="$RUNNER_TEMP/sa.json"
+          trap 'rm -f "$KEY"' EXIT
           printf '%s' "$SA_KEY" > "$KEY"
           export GOOGLE_APPLICATION_CREDENTIALS="$KEY"
           npx --yes firebase-tools@15.38.1 deploy \
@@ -33,7 +34,6 @@ jobs:
             --project azzikri \
             --non-interactive \
             --message "GitHub Actions ${GITHUB_SHA::7}"
-          rm -f "$KEY"
 
   # Pull request -> link preview sementara (7 hari), dikomentari otomatis di PR
   preview:
