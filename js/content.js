@@ -41,6 +41,52 @@ export const SKILLS = [
 --------------------------------------------------------------------- */
 export const PROJECTS = [
   {
+    slug: "tuntastb",
+    title: "TuntasTB: Pendamping Pengobatan TBC",
+    summary:
+      "Aplikasi pendamping minum obat TBC untuk pasien, keluarga, kader, dan puskesmas. Pasien merekam video 15 detik saat minum obat, dan petugas langsung tahu siapa yang mulai tertinggal sebelum benar-benar berhenti berobat.",
+    year: "2026",
+    role: "UI/UX & pengembangan · proyek kelompok mata kuliah PAIM (3 orang)",
+    tags: ["React", "Cloudflare D1", "PWA", "UI/UX", "Claude Code"],
+    colors: ["#e8a33d", "#1a3630"],
+    image: "assets/projects/tuntastb.webp",
+    demo: "https://tuntastb.pages.dev",
+    repo: "https://github.com/azzikri-id/tuntastb",
+    caseStudy: {
+      problem:
+        "Indonesia punya kasus TBC terbanyak kedua di dunia. Pengobatannya 6 bulan, dan banyak pasien berhenti begitu merasa sembuh, padahal putus obat bisa membuat kuman kebal. Pengawasan minum obat masih tatap muka, aplikasi yang ada umumnya sebatas pengingat, dan petugas puskesmas sering baru tahu ketika pasien sudah lama berhenti.",
+      goals: [
+        "Pasien cukup merekam 15 detik saat minum obat, tetap bisa walau tanpa sinyal",
+        "Petugas tahu dalam 10 menit setiap pagi siapa yang perlu dihubungi",
+        "Keluarga (PMO) dan kader ikut mendampingi, tanpa melihat data yang bukan haknya",
+      ],
+      process: [
+        { title: "Riset dan konsep", text: "Membandingkan beberapa topik informatika medis, lalu memilih pengawasan minum obat TBC lewat video karena celahnya paling jelas. Merumuskan lima peran: pasien, PMO, kader, petugas, dan dokter." },
+        { title: "Desain", text: "Identitas visual krem, hijau daun, dan kunyit dengan ilustrasi blister obat, dirancang dulu di Figma lalu langsung di kode. Dasbor petugas sengaja tanpa sidebar: menu melayang di atas, dan pasien diurutkan menurut risiko putus obat." },
+        { title: "Demo dan sistem asli", text: "Demo interaktif tanpa akun untuk presentasi, lalu sistem asli: akun per peran, video dari kamera HP yang dihapus setelah diperiksa, tetap jalan tanpa sinyal, dan pemberitahuan ke HP." },
+        { title: "Pengujian", text: "Uji otomatis di GitHub, uji black-box tiap peran, dan pemeriksaan tampilan di HP, tablet, dan laptop. Masalah dari uji coba manual, seperti kode aktivasi yang hangus, langsung diperbaiki." },
+      ],
+      ai: [
+        "Membantu riset data TBC dan membandingkan pilihan topik",
+        "Menulis sebagian besar kode (React, API, database) dan uji otomatisnya lewat Claude Code",
+        "Menyusun draf dokumen: PRD, proses bisnis, ERD, dan panduan pemakaian",
+        "Memotret tampilan di banyak ukuran layar untuk menemukan tata letak yang rusak",
+      ],
+      me: [
+        "Memilih topik dan arah desain: tidak generik, ada ilustrasi, dasbor tanpa sidebar",
+        "Memutuskan membangun sistem yang benar-benar bisa dipakai, bukan hanya demo",
+        "Menguji alur tiap peran secara manual, lalu melaporkan bug dan tampilan yang kurang pas",
+        "Menentukan prioritas fitur dan kapan sebuah perubahan dirilis",
+      ],
+      results: [
+        { value: "5", label: "Peran pengguna dalam satu sistem" },
+        { value: "24", label: "Layar aplikasi HP" },
+        { value: "75", label: "Uji otomatis lulus" },
+        { value: "Rp0", label: "Biaya server (paket gratis)" },
+      ],
+    },
+  },
+  {
     slug: "portfolio-3d",
     title: "Portofolio 3D Interaktif",
     summary:
